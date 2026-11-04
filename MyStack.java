@@ -47,8 +47,9 @@ public class MyStack<E>
             throw new EmptyStackException();
         }else{
             end--;
+            E hold = stack[end];
             stack[end] = null;
-            return stack[end+1];
+            return hold;
         }
     }
     
@@ -71,7 +72,7 @@ public class MyStack<E>
         if(isEmpty()) {
             throw new EmptyStackException();
         }else {
-          return stack[end];  
+          return stack[end-1];  
     }
     }
     
