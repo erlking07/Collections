@@ -6,10 +6,10 @@ import java.util.NoSuchElementException;
  * @author (your name)
  * @version (a version number or a date)
  */
-public class MyLinkedList<E> {
-    private Node head;
-    private Node tail;
-    private int size;
+public class MyLinkedList<E extends Comparable<E>> {
+    protected Node head;
+    protected Node tail;
+    protected int size;
     public MyLinkedList() {
         head = null;
         tail = null;
@@ -108,23 +108,23 @@ public class MyLinkedList<E> {
         return str;
     }
     
-   private class Node<E>{
-       private E element;
-       private Node next;
-       private Node(E element) {
+   protected class Node<E extends Comparable<E>>{
+       protected E element;
+       protected Node next;
+       protected Node(E element) {
            this.element = element;
            next = null;
        }
-       private void setNext(Node next) {
+       protected void setNext(Node next) {
             this.next = next;  
        }
-       private Node getNext() {
+       protected Node getNext() {
            return next;
        }
-       private void setElement() {
+       protected void setElement(E element) {
            this.element = element;
        }
-       private E getElement() {
+       protected E getElement() {
            return element;
        }
     }
