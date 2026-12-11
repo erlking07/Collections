@@ -30,58 +30,76 @@ public class MyRobustLinkedList <E extends Comparable<E>> extends MyLinkedList {
     public void add(int index, E element) {
         Node hold = head;
         Node newNode = new Node(element);
-        if(index == size) {
-            tail = newNode;
-        }
-        if(index != 0)
+        if(index>=0 && index <=size)
         {
-            for(int i = 0; i < index-1; i++) {
-                hold = head.getNext();
+            if(index == size) {
+                tail = newNode;
             }
-            Node holdPointer = hold.getNext();
-            hold.setNext(newNode);
-            newNode.setNext(holdPointer);
-            size++;
-        }else{
-            add(element);
-            size++;
+            if(index != 0)
+            {
+                for(int i = 0; i < index-1; i++) {
+                    hold = hold.getNext();
+                }
+                Node holdPointer = hold.getNext();
+                hold.setNext(newNode);
+                newNode.setNext(holdPointer);
+                size++;
+            }else{
+                add(element);
+            }
+        }else {
+            throw new IndexOutOfBoundsException();
         }
     }
     
     public E get(int index) {
-        Node hold = head;
-        for(int i = 0; i < index; i++) {
-                hold = head.getNext();
+        if(index>=0 && index <size)
+        {
+            Node hold = head;
+            for(int i = 0; i < index; i++) {
+                    hold = hold.getNext();
+            }
+            return (E) hold.getElement();
+        } else {
+            throw new IndexOutOfBoundsException();
         }
-        return (E) hold.getElement();
     }
     
     public void set(int index, E element) {
-        Node hold = head;
-        Node newNode = new Node(element);
-            for(int i = 0; i < index; i++) {
-                hold = head.getNext();
-            }
-            hold.setElement(element);
+        if(index>=0 && index <size)
+        {
+            Node hold = head;
+            Node newNode = new Node(element);
+                for(int i = 0; i < index; i++) {
+                    hold = hold.getNext();
+                }
+                hold.setElement(element);
+        }else{
+            throw new IndexOutOfBoundsException();
+        }
     }
     
     public E remove(int index) {
         Node hold = head;
-
-        if(index != 0)
+         if(index>=0 && index <size)
         {
-            for(int i = 0; i < index-1; i++) {
-                hold = head.getNext();
+            if(index != 0)
+            {
+                for(int i = 0; i < index-1; i++) {
+                    hold = hold.getNext();
+                }
+                Node removedNode = hold.getNext();
+                hold.setNext(removedNode.getNext());
+                size--;
+                if(index == size) {
+                    tail = hold;
+                }
+                return (E) (removedNode.getElement());
+            }else{
+                return removeHead();
             }
-            Node removedNode = hold.getNext();
-            hold.setNext(removedNode.getNext());
-            size--;
-            if(index == size) {
-                tail = hold;
-            }
-            return (E) (removedNode.getElement());
-        }else{
-            return removeHead();
+        }else {
+            throw new IndexOutOfBoundsException();
         }
     }
     /**
@@ -182,12 +200,12 @@ public class MyRobustLinkedList <E extends Comparable<E>> extends MyLinkedList {
         Node point = head;
         for(int i = 0; i < size();i++) {
             if(element.compareTo((E)point.getElement()) < 0){
-                add(i-1,element);
+                add(i,element);
                 return;
             }
             point = point.getNext();
         }
-        add(size - 1,element);
+        add(size,element);
     }
        
 }
