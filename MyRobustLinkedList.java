@@ -8,7 +8,7 @@ import java.util.Set;
  * @author (your name)
  * @version (a version number or a date)
  */
-public class MyRobustLinkedList <E extends Comparable<E>> extends MyLinkedList {
+public class MyRobustLinkedList <E extends Comparable<E>> extends MyLinkedList<E> {
     
     
     /**
@@ -170,7 +170,7 @@ public class MyRobustLinkedList <E extends Comparable<E>> extends MyLinkedList {
                 {
                     return i;
                 }
-                }else if(point.getElement().equals(element)) {
+                }else if(element.equals(point.getElement())) {
                     return i;
                 }
                 point = point.getNext();
@@ -178,26 +178,29 @@ public class MyRobustLinkedList <E extends Comparable<E>> extends MyLinkedList {
         return -1;
         }
     public int lastIndexOf(E element) {
-        Node point = head;
+         Node point = head;
         int store = -1;
         for(int i = 0; i < size();i++) {
-            if(point.getElement().equals(element)) {
-                store = i;
-            }
-            point = point.getNext();
+            if(element == null) {
+                if (point.getElement() == null)
+                {
+                    store = i;
+                }
+                }else if(element.equals(point.getElement())) {
+                    store = i;
+                }
+                point = point.getNext();
         }
         return store;
         }
     public boolean remove(E element) {
-        Node point = head;
-        for(int i = 0; i < size();i++) {
-            if(point.getElement().equals(element)) {
-                remove(i);
-                return true;
+       int index = indexOf(element);
+        if(index == -1){
+            return false;
+            }else {
+            remove(index);
+            return true;
             }
-            point = point.getNext();
-        }
-        return false;
     }
     
     public void insertSorted(E element) {
