@@ -1,9 +1,9 @@
 import java.util.EmptyStackException;
 
-public class MyStackLL<E>
+public class MyStackLL<E extends Comparable<E>>
 {
     //next spot to fill
-    private MyLinkedList stack;
+    private MyLinkedList<E> stack;
     public MyStackLL() {
         stack = new MyLinkedList<E>();
     }
