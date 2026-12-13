@@ -166,10 +166,15 @@ public class MyRobustLinkedList <E extends Comparable<E>> extends MyLinkedList {
     public int indexOf(E element) {
         Node point = head;
         for(int i = 0; i < size();i++) {
-            if(point.getElement().equals(element)) {
-                return i;
-            }
-            point = point.getNext();
+            if(element == null) {
+                if (point.getElement() == null)
+                {
+                    return i;
+                }
+                }else if(point.getElement().equals(element)) {
+                    return i;
+                }
+                point = point.getNext();
         }
         return -1;
         }
