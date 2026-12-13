@@ -33,9 +33,8 @@ public class MyRobustLinkedList <E extends Comparable<E>> extends MyLinkedList {
         if(index>=0 && index <=size)
         {
             if(index == size) {
-                tail = newNode;
-            }
-            if(index != 0)
+                add(element);
+            }else if(index != 0)
             {
                 for(int i = 0; i < index-1; i++) {
                     hold = hold.getNext();
@@ -45,7 +44,7 @@ public class MyRobustLinkedList <E extends Comparable<E>> extends MyLinkedList {
                 newNode.setNext(holdPointer);
                 size++;
             }else{
-                add(element);
+                addHead(element);
             }
         }else {
             throw new IndexOutOfBoundsException();
