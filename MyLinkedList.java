@@ -6,7 +6,7 @@ import java.util.NoSuchElementException;
  * @author (your name)
  * @version (a version number or a date)
  */
-public class MyLinkedList<E extends Comparable<E>> {
+public class MyLinkedList<E> {
     protected Node head;
     protected Node tail;
     protected int size;
@@ -108,7 +108,7 @@ public class MyLinkedList<E extends Comparable<E>> {
         return str;
     }
     
-   protected class Node<E extends Comparable<E>>{
+   protected class Node<E>{
        protected E element;
        protected Node next;
        protected Node(E element) {

@@ -2,15 +2,13 @@
 public class Test
 {
     public static void main() {
-    MyQueue queue = new MyQueue<Integer>();
-    System.out.println(queue.size());
+    MyRobustLinkedList list = new MyRobustLinkedList<Integer>();
     for(int i = 0; i < 100; i++) {
-        
-        queue.enqueue(1);
+        list.add(1);
     }
-    System.out.println(queue.front());
+    Integer a = 1;
+    System.out.println((int)list.get(0) == 1);
     for(int i = 0;i < 100; i++) {
-        queue.dequeue();
     }
     //for(int i = 0; i < 99; i ++)
     //{
@@ -21,7 +19,7 @@ public class Test
     //    queue.enqueue(1);
     //}
     //queue.enqueue(1);
-    System.out.println(queue.size());
-    System.out.println(queue.toString());
+    System.out.println(list.size());
+    System.out.println(list.toString());
 }
 }
